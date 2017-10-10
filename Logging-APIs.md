@@ -33,15 +33,20 @@ These replace the API of another project. As such, they must have the same packa
 
 These use the API of another project to forward messages to a different API. These depend on the original API jar file. These do not export any packages.
 
+Jar files like this, that perform a task if present but have no API, are a bit of a pain, because they need to be added to the dependency tree somehow. Realistically, this can only be done by the application's `module-info`, so they must have a unique module name.
+
 | Team  | Jar                | Module name | Depends on | Notes |
 |-------|--------------------|-------------|------------|-------|
-| L4J2  | log4j-jul          | Package `org.apache.logging.log4j.jul` | log4j-api | Send messages to Log4J 2.x |
-| L4J2  | log4j-jcl          | Package `org.apache.logging.log4j.jcl` | commons-logging, log4j-api | Send messages to Log4J 2.x |
-| SLF4J | jul-to-slf4j       | Package `org.slf4j.bridge` | slf4j-api | Send messages to SLF4J  |
+| L4J2  | log4j-jul          | `org.apache.logging.log4j.jul` | log4j-api | Send messages to Log4J 2.x |
+| L4J2  | log4j-jcl          | `org.apache.logging.log4j.jcl` | commons-logging, log4j-api | Send messages to Log4J 2.x |
+| SLF4J | jul-to-slf4j       | `org.slf4j.bridge` | slf4j-api | Send messages to SLF4J  |
 
 ## Log4J2 Implementations
 
-These implement the `log4j-api` API.
+These implement the `log4j-api` API. There are two module naming options:
+
+* All modules have the same name (deployer can change logging implementation without recompiling application)
+* All modules have different names (application locks in the implementation)
 
 | Team  | Jar                | Module name | Depends on | Notes |
 |-------|--------------------|-------------|------------|-------|
@@ -50,7 +55,10 @@ These implement the `log4j-api` API.
 
 ## SLF4J Implementations
 
-These implement the `slf4j-api` API.
+These implement the `slf4j-api` API. There are two module naming options:
+
+* All modules have the same name (deployer can change logging implementation without recompiling application)
+* All modules have different names (application locks in the implementation)
 
 | Team  | Jar                | Module name | Depends on | Notes |
 |-------|--------------------|-------------|------------|-------|
