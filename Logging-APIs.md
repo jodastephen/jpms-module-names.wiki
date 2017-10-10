@@ -35,9 +35,9 @@ These use the API of another project to forward messages to a different API. The
 
 | Team  | Jar                | Module name | Depends on | Notes |
 |-------|--------------------|-------------|------------|-------|
-| L4J2  | log4j-jul          | `org.apache.logging.log4j.jul` | log4j-api | Send messages to Log4J 2.x |
-| L4J2  | log4j-jcl          | `org.apache.logging.log4j.jcl` | commons-logging, log4j-api | Send messages to Log4J 2.x |
-| SLF4J | jul-to-slf4j       | `org.slf4j.bridge` | slf4j-api | Send messages to SLF4J  |
+| L4J2  | log4j-jul          | Package `org.apache.logging.log4j.jul` | log4j-api | Send messages to Log4J 2.x |
+| L4J2  | log4j-jcl          | Package `org.apache.logging.log4j.jcl` | commons-logging, log4j-api | Send messages to Log4J 2.x |
+| SLF4J | jul-to-slf4j       | Package `org.slf4j.bridge` | slf4j-api | Send messages to SLF4J  |
 
 ## Log4J2 Implementations
 
@@ -45,8 +45,8 @@ These implement the `log4j-api` API.
 
 | Team  | Jar                | Module name | Depends on | Notes |
 |-------|--------------------|-------------|------------|-------|
-| L4J2  | log4j-core         | | many optional deps | Package `org.apache.logging.log4j.core` |
-| L4J2  | log4j-to-slf4j     | | slf4j-api | Package `org.apache.logging.slf4j` |
+| L4J2  | log4j-core         | Package `org.apache.logging.log4j.core` | many optional deps | |
+| L4J2  | log4j-to-slf4j     | Package `org.apache.logging.slf4j` | slf4j-api | |
 
 ## SLF4J Implementations
 
@@ -54,13 +54,13 @@ These implement the `slf4j-api` API.
 
 | Team  | Jar                | Module name | Depends on | Notes |
 |-------|--------------------|-------------|------------|-------|
-| SLF4J | slf4j-jcl          | | commons-logging | Package `org.slf4j.impl` |
-| SLF4J | slf4j-jdk14        | | | Package `org.slf4j.impl` |
-| SLF4J | slf4j-log4j12      | | log4j | Package `org.slf4j.impl` & `org.apache.log4j` |
-| SLF4J | slf4j-nop          | | | Package `org.slf4j.impl` |
-| SLF4J | slf4j-simple       | | | Package `org.slf4j.impl` |
-| L4J2  | log4j-sl4j-impl    | | log4j-api | Package `org.slf4j.impl` & `org.apache.logging.slf4j` |
-| LB    | logback-classic    | | slf4j-api | |
+| SLF4J | slf4j-jcl          | Package `org.slf4j.impl` | commons-logging | |
+| SLF4J | slf4j-jdk14        | Package `org.slf4j.impl` | | |
+| SLF4J | slf4j-log4j12      | Package `org.slf4j.impl` & `org.apache.log4j` | log4j | |
+| SLF4J | slf4j-nop          | Package `org.slf4j.impl` | |
+| SLF4J | slf4j-simple       | Package `org.slf4j.impl` | |
+| L4J2  | log4j-sl4j-impl    | Package `org.slf4j.impl` & `org.apache.logging.slf4j` | log4j-api | |
+| LB    | logback-classic    | Package `org.slf4j.impl` & `ch.qos.logback.classic`| slf4j-api, logback-core | |
 
 ## Other jar files
 
