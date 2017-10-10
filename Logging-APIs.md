@@ -45,30 +45,53 @@ Jar files like this, that perform a task if present but have no API, are a bit o
 
 These implement the `log4j-api` API. There are two module naming options:
 
-* All modules have the same name (deployer can change logging implementation without recompiling application)
-* All modules have different names (application locks in the implementation)
+1) All modules have the same name (deployer can change logging implementation without recompiling application)
+2) All modules have different names (application locks in the implementation)
+
+#### Option 1:
 
 | Team  | Jar                | Module name | Depends on | Notes |
 |-------|--------------------|-------------|------------|-------|
-| L4J2  | log4j-core         | Package `org.apache.logging.log4j.core` | many optional deps | |
-| L4J2  | log4j-to-slf4j     | Package `org.apache.logging.slf4j` | slf4j-api | |
+| L4J2  | log4j-core         | `org.apache.logging.log4j.impl` | many optional deps | |
+| L4J2  | log4j-to-slf4j     | `org.apache.logging.log4j.impl` | slf4j-api | |
+
+#### Option 2:
+
+| Team  | Jar                | Module name | Depends on | Notes |
+|-------|--------------------|-------------|------------|-------|
+| L4J2  | log4j-core         | `org.apache.logging.log4j.core` | many optional deps | |
+| L4J2  | log4j-to-slf4j     | `org.apache.logging.slf4j` | slf4j-api | |
 
 ## SLF4J Implementations
 
 These implement the `slf4j-api` API. There are two module naming options:
 
-* All modules have the same name (deployer can change logging implementation without recompiling application)
-* All modules have different names (application locks in the implementation)
+1) All modules have the same name (deployer can change logging implementation without recompiling application)
+2) All modules have different names (application locks in the implementation)
+
+#### Option 1:
 
 | Team  | Jar                | Module name | Depends on | Notes |
 |-------|--------------------|-------------|------------|-------|
-| SLF4J | slf4j-jcl          | Package `org.slf4j.impl` | commons-logging | |
-| SLF4J | slf4j-jdk14        | Package `org.slf4j.impl` | | |
-| SLF4J | slf4j-log4j12      | Package `org.slf4j.impl` & `org.apache.log4j` | log4j | |
-| SLF4J | slf4j-nop          | Package `org.slf4j.impl` | |
-| SLF4J | slf4j-simple       | Package `org.slf4j.impl` | |
-| L4J2  | log4j-sl4j-impl    | Package `org.slf4j.impl` & `org.apache.logging.slf4j` | log4j-api | |
-| LB    | logback-classic    | Package `org.slf4j.impl` & `ch.qos.logback.classic`| slf4j-api, logback-core | |
+| SLF4J | slf4j-jcl          | `org.slf4j.impl` | commons-logging | |
+| SLF4J | slf4j-jdk14        | `org.slf4j.impl` | | |
+| SLF4J | slf4j-log4j12      | `org.slf4j.impl` | log4j | Also includes package `org.apache.log4j` |
+| SLF4J | slf4j-nop          | `org.slf4j.impl` | |
+| SLF4J | slf4j-simple       | `org.slf4j.impl` | |
+| L4J2  | log4j-sl4j-impl    | `org.slf4j.impl` | log4j-api | Also includes package `org.apache.logging.slf4j` |
+| LB    | logback-classic    | `org.slf4j.impl` | slf4j-api, logback-core | Also includes package `ch.qos.logback.classic` |
+
+#### Option 2:
+
+| Team  | Jar                | Module name | Depends on | Notes |
+|-------|--------------------|-------------|------------|-------|
+| SLF4J | slf4j-jcl          | `org.slf4j.impl.jcl` | commons-logging | |
+| SLF4J | slf4j-jdk14        | `org.slf4j.impl.jul` | | |
+| SLF4J | slf4j-log4j12      | `org.slf4j.impl.log4j12`  | log4j | Also includes package `org.apache.log4j` |
+| SLF4J | slf4j-nop          | `org.slf4j.impl.nop` | |
+| SLF4J | slf4j-simple       | `org.slf4j.impl.simple` | |
+| L4J2  | log4j-sl4j-impl    | `org.apache.logging.slf4j` | log4j-api | |
+| LB    | logback-classic    | `ch.qos.logback.classic`| slf4j-api, logback-core | |
 
 ## Other jar files
 
