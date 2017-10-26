@@ -69,6 +69,8 @@ These implement the `slf4j-api` API. There are two module naming options:
 1) All modules have the same name (deployer can change logging implementation without recompiling application)
 2) All modules have different names (application locks in the implementation)
 
+Discussion favoured option 2. See [here](http://mail.openjdk.java.net/pipermail/jigsaw-dev/2017-October/013283.html) and [here](http://mail.openjdk.java.net/pipermail/jigsaw-dev/2017-October/013285.html).
+
 #### Option 1:
 
 | Team  | Jar                | Module name | Depends on | Notes |
